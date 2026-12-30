@@ -122,51 +122,8 @@ function renderCards(posts) {
 }
 
 function renderHomeLatest(post) {
-  const starterSlides = [
-    {
-      src: 'images/portfolio/bar-8.jpg',
-      alt: 'A softly lit bar interior with a mirrored ceiling',
-      credit: 'Bar 8 / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/museum-san.jpg',
-      alt: 'Stone walls and trees seen through the tall windows of Museum SAN',
-      credit: 'Museum SAN / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/concrete-wall.jpg',
-      alt: 'A concrete terrace framed by a mountain landscape',
-      credit: 'Concrete Wall / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/songdo.jpg',
-      alt: 'Songdo skyline reflected in a park lake',
-      credit: 'Songdo / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/yongsan-01.jpg',
-      alt: 'A colonnade opening onto a green garden in Yongsan',
-      credit: 'Yongsan / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/yongsan-02.jpg',
-      alt: 'A symmetrical stone memorial passage in Yongsan',
-      credit: 'Yongsan / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-    {
-      src: 'images/portfolio/yongsan-03.jpg',
-      alt: 'A solitary figure crossing a monumental stone interior',
-      credit: 'Yongsan / Joshua Ngo',
-      creditUrl: 'personal.html',
-    },
-  ];
-  const slides = starterSlides;
+  const slides = post ? [{src:post.hero, alt:post.heroAlt, credit:post.title, creditUrl:post.slug + '.html'}] : [];
+  if (!slides.length) return '';
   return `    <section class="home-slideshow" id="welcome" aria-label="Featured photography slideshow">
       <div class="home-slides" data-slideshow>
 ${slides.map((slide, index) => `        <figure class="home-slide${index === 0 ? ' is-active' : ''}" aria-hidden="${index === 0 ? 'false' : 'true'}">
